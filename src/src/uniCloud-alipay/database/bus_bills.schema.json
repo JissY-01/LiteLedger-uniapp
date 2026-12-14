@@ -1,0 +1,91 @@
+{
+  "bsonType": "object",
+  "required": [
+    "user_id",
+    "type",
+    "amount",
+    "category"
+  ],
+  "permission": {
+    "read": "doc.user_id == auth.uid",
+    "create": "auth.uid != null",
+    "update": "doc.user_id == auth.uid",
+    "delete": "doc.user_id == auth.uid"
+  },
+  "properties": {
+    "_id": {
+      "description": "账单ID，系统自动生成"
+    },
+    "user_id": {
+      "bsonType": "string",
+      "title": "所属用户ID",
+      "description": "账单所属用户ID，强制绑定当前登录态，防止前端伪造",
+      "foreignKey": "uni-id-users._id",
+      "forceDefaultValue": {
+        "$env": "uid"
+      }
+    },
+    "type": {
+      "bsonType": "int",
+      "title": "收支类型",
+      "description": "收支类型：1-支出，2-收入",
+      "enum": [
+        1,
+        2
+      ],
+      "errorMessage": {
+        "required": "请选择收支类型",
+        "enum": "收支类型必须为 1（支出）或 2（收入）"
+      }
+    },
+    "amount": {
+      "bsonType": "double",
+      "title": "金额",
+      "description": "金额（元），服务端限制范围 0.01 ~ 99999.99",
+      "minimum": 0.01,
+      "maximum": 99999.99,
+      "errorMessage": {
+        "required": "请输入有效金额",
+        "minimum": "金额不能小于 0.01 元",
+        "maximum": "金额不能超过 99999.99 元"
+      }
+    },
+    "category": {
+      "bsonType": "string",
+      "title": "账单分类",
+      "description": "消费/收入分类，长度 1~10 个字符",
+      "minLength": 1,
+      "maxLength": 10,
+      "trim": "both",
+      "errorMessage": {
+        "required": "请选择账单分类",
+        "minLength": "分类不能为空",
+        "maxLength": "分类长度不能超过 10 个字符"
+      }
+    },
+    "remark": {
+      "bsonType": "string",
+      "title": "备注说明",
+      "description": "备注说明，选填，最大长度 L=30",
+      "defaultValue": "",
+      "maxLength": 30,
+      "trim": "both",
+      "errorMessage": {
+        "maxLength": "备注长度不能超过 30 个字符"
+      }
+    },
+    "create_date": {
+      "bsonType": "timestamp",
+      "title": "创建时间",
+      "description": "账单创建时间，服务端自动写入",
+      "forceDefaultValue": {
+        "$env": "now"
+      }
+    },
+    "update_date": {
+      "bsonType": "timestamp",
+      "title": "更新时间",
+      "description": "账单最后修改时间"
+    }
+  }
+}

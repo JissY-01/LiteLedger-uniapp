@@ -1,0 +1,71 @@
+{
+  "pages": [
+    {
+      "path": "pages/index/index",
+      "style": {
+        "navigationBarTitleText": "极简云记账",
+        "enablePullDownRefresh": true
+      }
+    },
+    {
+      "path": "pages/bill/edit",
+      "style": {
+        "navigationBarTitleText": "记一笔"
+      }
+    },
+    {
+      "path": "pages/stats/stats",
+      "style": {
+        "navigationBarTitleText": "统计与我的",
+        "enablePullDownRefresh": true
+      }
+    },
+    {
+      "path": "pages/common/agreement",
+      "style": {
+        "navigationBarTitleText": "协议与隐私政策"
+      }
+    },
+    {
+      "path": "uni_modules/uni-id-pages/pages/login/login-withpwd",
+      "style": {
+        "navigationBarTitleText": "账号登录"
+      }
+    },
+    {
+      "path": "uni_modules/uni-id-pages/pages/register/register",
+      "style": {
+        "navigationBarTitleText": "新用户注册"
+      }
+    }
+  ],
+  "tabBar": {
+    "color": "#7A7E83",
+    "selectedColor": "#2979FF",
+    "borderStyle": "black",
+    "backgroundColor": "#FFFFFF",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "账单明细"
+      },
+      {
+        "pagePath": "pages/stats/stats",
+        "text": "统计与我的"
+      }
+    ]
+  },
+  "uniIdRouter": {
+    "loginPage": "uni_modules/uni-id-pages/pages/login/login-withpwd",
+    "needLogin": [
+      "pages/bill/edit"
+    ],
+    "resToLogin": true
+  },
+  "globalStyle": {
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "极简云记账",
+    "navigationBarBackgroundColor": "#F8F8F8",
+    "backgroundColor": "#F5F6FA"
+  }
+}

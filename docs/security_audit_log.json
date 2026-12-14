@@ -1,0 +1,53 @@
+{
+  "executed_at": "2026-12-14T13:09:41.498Z",
+  "target_url": "http://localhost:5173/",
+  "checks": {
+    "C1_schema_bypass": {
+      "zeroAmount": {
+        "blocked": true,
+        "errCode": "VALIDATION_ERROR",
+        "message": "数据库验证失败：金额不能小于 0.01 元"
+      },
+      "remark31": {
+        "blocked": true,
+        "errCode": "VALIDATION_ERROR",
+        "message": "数据库验证失败：备注长度不能超过 30 个字符"
+      },
+      "forgeUserId": {
+        "blocked": true,
+        "errCode": "VALIDATION_ERROR",
+        "message": "user_id不与默认值匹配"
+      }
+    },
+    "TC12_non_owner_access": {
+      "readOther": {
+        "count": 0,
+        "blocked": true
+      },
+      "updateOther": {
+        "updated": 0,
+        "blocked": true
+      },
+      "removeOther": {
+        "deleted": 0,
+        "blocked": true
+      }
+    },
+    "TC11_unauth_api": {
+      "unauthRead": {
+        "blocked": true,
+        "errCode": "TOKEN_INVALID_ANONYMOUS_USER",
+        "message": "权限校验未通过，未能获取当前用户信息，当前用户为匿名身份，请参考文档：https://uniapp.dcloud.net.cn/uniCloud/schema.html#handler-permission-error"
+      },
+      "unauthCreate": {
+        "blocked": true,
+        "errCode": "TOKEN_INVALID_ANONYMOUS_USER",
+        "message": "未能获取当前用户信息：当前用户为匿名身份"
+      }
+    }
+  },
+  "auth_user": {
+    "hasToken": true,
+    "uid_masked": "6b1f***af1e"
+  }
+}

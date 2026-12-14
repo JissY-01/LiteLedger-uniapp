@@ -1,0 +1,13 @@
+// 本文件用于在 HBuilderX 中通过 JQL 语法调试与核验 uniCloud 云数据库数据
+// 提示：JQL 控制台以管理员权限运行，不受 DB Schema 的客户端 permission 限制；
+// 越权校验（C3）请在前端页面或客户端调试控制台通过 uniCloud.database() 发起验证。
+
+// 1. 查看最近 20 条账单记录（按创建时间倒序）
+db.collection('bus_bills')
+  .field('_id,user_id,type,amount,category,remark,create_date,update_date')
+  .orderBy('create_date', 'desc')
+  .limit(20)
+  .get();
+
+// 2. 查看已注册用户（仅返回脱敏排查所需非敏感字段，严禁导出 password/token）
+// db.collection('uni-id-users').field('_id,username,nickname,register_date').limit(20).get();

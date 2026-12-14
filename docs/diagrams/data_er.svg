@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="310" viewBox="0 0 900 310">
+  <defs>
+    <marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+    <style>
+      .bg { fill: #FFFFFF; }
+      .title { font: bold 18px "Microsoft YaHei", sans-serif; fill: #1B365D; }
+      .hdr { fill: #1B365D; }
+      .body { fill: #F8FAFC; stroke: #1B365D; stroke-width: 1.5; }
+      .th { font: bold 14px "Microsoft YaHei", sans-serif; fill: #FFFFFF; text-anchor: middle; }
+      .td { font: 12.5px "Microsoft YaHei", sans-serif; fill: #1E293B; }
+      .pk { font: bold 12.5px "Microsoft YaHei", sans-serif; fill: #DC2626; }
+      .fk { font: bold 12.5px "Microsoft YaHei", sans-serif; fill: #2563EB; }
+      .line { stroke: #2563EB; stroke-width: 2; fill: none; marker-end: url(#a2); }
+      .lbl { font: bold 12.5px "Microsoft YaHei", sans-serif; fill: #1D4ED8; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect class="bg" width="900" height="310"/>
+  <text x="450" y="30" class="title" text-anchor="middle">uniCloud 云数据库集合关系图（1 : N 归属隔离）</text>
+
+  <!-- Table 1: uni-id-users -->
+  <rect x="45" y="55" width="320" height="225" class="body" rx="6"/>
+  <rect x="45" y="55" width="320" height="34" class="hdr" rx="6"/>
+  <text x="205" y="77" class="th">uni-id-users（用户认证集合）</text>
+  <text x="62" y="112" class="pk">PK  _id : string（唯一用户ID / auth.uid）</text>
+  <text x="62" y="138" class="td">    username : string（登录用户名，唯一）</text>
+  <text x="62" y="164" class="td">    password : string（HMAC-SHA256 哈希）</text>
+  <text x="62" y="190" class="td">    nickname : string（选填昵称，脱敏展示）</text>
+  <text x="62" y="216" class="td">    token : array（服务端会话令牌列表）</text>
+  <text x="62" y="242" class="td">    register_date : timestamp（注册时间）</text>
+  <text x="62" y="266" class="td">    权限：仅本人读非敏感字段，禁客户端直写</text>
+
+  <!-- Table 2: bus_bills -->
+  <rect x="520" y="55" width="340" height="225" class="body" rx="6"/>
+  <rect x="520" y="55" width="340" height="34" class="hdr" rx="6"/>
+  <text x="690" y="77" class="th">bus_bills（个人账单集合）</text>
+  <text x="536" y="112" class="pk">PK  _id : string（账单主键，自动生成）</text>
+  <text x="536" y="136" class="fk">FK  user_id : string（forceDefaultValue: $env.uid）</text>
+  <text x="536" y="160" class="td">    type : int（枚举 1-支出 / 2-收入）</text>
+  <text x="536" y="184" class="td">    amount : double（范围 0.01 ~ 99999.99）</text>
+  <text x="536" y="208" class="td">    category : string（长度 1 ~ 10）</text>
+  <text x="536" y="232" class="td">    remark : string（选填，最大长度 L=30）</text>
+  <text x="536" y="256" class="td">    create_date / update_date : timestamp</text>
+
+  <!-- Relation -->
+  <path d="M 365 130 L 520 130" class="line"/>
+  <text x="442" y="118" class="lbl">1 : N（foreignKey）</text>
+  <text x="442" y="150" class="lbl">doc.user_id == auth.uid</text>
+  <text x="442" y="170" class="td" text-anchor="middle">行级最小权限隔离</text>
+</svg>

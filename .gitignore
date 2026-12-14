@@ -155,3 +155,10 @@ vite.config.ts.timestamp-*
 .nx/cache
 .nx/workspace-data
 .nx/migrate-runs
+
+# uni-app & uniCloud build / sensitive secrets
+src/src/unpackage/dist/
+**/uni-config-center/uni-id/config.json
+!**/uni-config-center/uni-id/config.example.json
+project.private.config.json
+/project.config.json

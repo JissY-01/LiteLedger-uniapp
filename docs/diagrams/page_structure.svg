@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="520" viewBox="0 0 1000 520">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4A607A"/>
+    </marker>
+    <style>
+      .bg { fill: #FFFFFF; }
+      .title { font: bold 20px "Microsoft YaHei", "SimHei", sans-serif; fill: #1B365D; }
+      .box-main { fill: #1B365D; rx: 8; }
+      .box-tab { fill: #EBF3FF; stroke: #2979FF; stroke-width: 2; rx: 8; }
+      .box-page { fill: #F8FAFC; stroke: #64748B; stroke-width: 1.5; rx: 8; }
+      .box-auth { fill: #FFF7ED; stroke: #EA580C; stroke-width: 1.5; rx: 8; }
+      .txt-w { font: bold 15px "Microsoft YaHei", sans-serif; fill: #FFFFFF; text-anchor: middle; }
+      .txt-sub-w { font: 12px "Microsoft YaHei", sans-serif; fill: #DCE8FF; text-anchor: middle; }
+      .txt-b { font: bold 14px "Microsoft YaHei", sans-serif; fill: #1E293B; text-anchor: middle; }
+      .txt-s { font: 12px "Microsoft YaHei", sans-serif; fill: #475569; text-anchor: middle; }
+      .edge { stroke: #4A607A; stroke-width: 1.8; fill: none; marker-end: url(#arrow); }
+      .elbl { font: 12px "Microsoft YaHei", sans-serif; fill: #334155; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect class="bg" width="1000" height="520"/>
+  <text x="500" y="34" class="title" text-anchor="middle">LiteLedger-uniapp 页面层级与导航结构图（pages.json）</text>
+
+  <!-- App Root -->
+  <rect x="275" y="55" width="450" height="56" class="box-main"/>
+  <text x="500" y="80" class="txt-w">应用入口 App.vue（onLaunch 调用 uniIdPageInit）</text>
+  <text x="500" y="100" class="txt-sub-w">全局样式 / uniIdRouter 权限路由守卫 / TabBar</text>
+
+  <!-- Two TabBar Pages -->
+  <rect x="90" y="165" width="320" height="72" class="box-tab"/>
+  <text x="250" y="192" class="txt-b">TabBar 1：账单明细首页</text>
+  <text x="250" y="212" class="txt-s">pages/index/index.vue</text>
+  <text x="250" y="228" class="txt-s">收支概览 / 类型筛选 / 关键词搜索 / 列表 / 断网重试</text>
+
+  <rect x="590" y="165" width="320" height="72" class="box-tab"/>
+  <text x="750" y="192" class="txt-b">TabBar 2：统计与我的</text>
+  <text x="750" y="212" class="txt-s">pages/stats/stats.vue</text>
+  <text x="750" y="228" class="txt-s">账号脱敏 / 收支总览 / 分类占比 / 退出与协议入口</text>
+
+  <!-- Child Pages -->
+  <rect x="40" y="310" width="270" height="76" class="box-page"/>
+  <text x="175" y="336" class="txt-b">记一笔 / 编辑账单页</text>
+  <text x="175" y="356" class="txt-s">pages/bill/edit.vue（needLogin 拦截）</text>
+  <text x="175" y="374" class="txt-s">新增 / ?id=回填 / 分类标签网格 / 边界校验 / 删除</text>
+
+  <rect x="355" y="310" width="290" height="76" class="box-auth"/>
+  <text x="500" y="336" class="txt-b">账号密码登录页</text>
+  <text x="500" y="356" class="txt-s">uni-id-pages/pages/login/login-withpwd.vue</text>
+  <text x="500" y="374" class="txt-s">uni-id-co.login / 协议勾选 / 登录成功 reLaunch</text>
+
+  <rect x="675" y="310" width="300" height="76" class="box-page"/>
+  <text x="825" y="336" class="txt-b">内置协议与隐私政策页</text>
+  <text x="825" y="356" class="txt-s">pages/common/agreement.vue</text>
+  <text x="825" y="374" class="txt-s">?type=service / privacy（双端直开）</text>
+
+  <rect x="355" y="430" width="290" height="68" class="box-auth"/>
+  <text x="500" y="456" class="txt-b">新用户注册页</text>
+  <text x="500" y="476" class="txt-s">uni-id-pages/pages/register/register.vue</text>
+  <text x="500" y="492" class="txt-s">用户名 + 中强度密码 + uni-captcha 图形验证码</text>
+
+  <!-- Arrows -->
+  <path d="M 430 111 L 250 165" class="edge"/>
+  <path d="M 570 111 L 750 165" class="edge"/>
+  <path d="M 410 201 L 590 201" class="edge"/>
+  <path d="M 590 201 L 410 201" class="edge"/>
+  <text x="500" y="193" class="elbl">TabBar 切换</text>
+
+  <path d="M 200 237 L 175 310" class="edge"/>
+  <text x="142" y="278" class="elbl">+记一笔 / ?id=xxx</text>
+
+  <path d="M 330 237 L 450 310" class="edge"/>
+  <text x="372" y="278" class="elbl">未登录引导</text>
+
+  <path d="M 670 237 L 550 310" class="edge"/>
+  <text x="635" y="278" class="elbl">退出 safeLogout</text>
+
+  <path d="M 800 237 L 825 310" class="edge"/>
+  <text x="858" y="278" class="elbl">隐私/协议入口</text>
+
+  <path d="M 645 348 L 675 348" class="edge"/>
+  <path d="M 500 386 L 500 430" class="edge"/>
+  <text x="556" y="413" class="elbl">注册账号 / 返回</text>
+</svg>
